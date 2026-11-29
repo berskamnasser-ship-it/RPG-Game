@@ -1,77 +1,77 @@
 # RPG Game (Java)
 
-لعبة RPG بسيطة بتتلعب من الـ console، مكتوبة بلغة Java في ملف واحد (`game.java`).
-بتختار بطل وتستكشف العالم وتحارب وحوش وتجمع دهب وخبرة، وهدفك إنك تلاقي **الكنز الأسطوري (Legendary Artifact)** عشان تكسب اللعبة.
+A simple console-based RPG written in Java as a single file (`game.java`).
+Pick a hero, explore the world, fight monsters, collect gold and experience, and try to find the **Legendary Artifact** to win the game.
 
 ---
 
-## تشغيل اللعبة
+## How to Run
 
-المتطلبات: Java 11 أو أحدث.
+Requirements: Java 11 or newer.
 
 ```bash
 javac game.java
 java game
 ```
 
-أو مباشرة من غير كومبايل:
+Or run directly without compiling:
 
 ```bash
 java game.java
 ```
 
-> اسم الملف لازم يفضل `game.java` لأن اسم الكلاس `game`.
+> The file must stay named `game.java` because the class is named `game`.
 
 ---
 
-## فكرة اللعبة
+## Game Overview
 
-1. بتكتب اسم البطل وتختار الكلاس بتاعه.
-2. من المنيو الرئيسي بتقدر تستكشف أو تشوف الإحصائيات أو تدخل الشوب أو تخرج.
-3. الاستكشاف ممكن يطلعلك **وحش** (معركة) أو **الكنز الأسطوري** (فوز).
-4. لو كسبت معركة بتاخد خبرة ودهب. الخبرة بترفع مستواك، والدهب بتشتري بيه حاجات من الشوب.
-5. لو صحتك خلصت في معركة: **GAME OVER**.
+1. Enter your hero's name and choose a hero class.
+2. From the main menu, you can explore, view stats, visit the shop, or exit.
+3. Exploring can lead to a **monster battle** or to the **Legendary Artifact** (victory).
+4. Winning a battle gives you experience and gold. Experience raises your level, and gold buys items in the shop.
+5. If your HP drops to zero in a battle, it's **GAME OVER**.
 
 ---
 
-## كلاسات البطل
+## Hero Classes
 
-| الكلاس | الصحة (HP) | الهجوم (Attack) |
+| Class | HP | Attack |
 |---|---|---|
 | Warrior | 120 | 40 |
 | Rogue | 100 | 25 |
 | Mage | 90 | 20 |
 | Barbarian | 110 | 30 |
 
-اختيار الكلاس مش حساس لحالة الحروف (`warrior` و`Warrior` نفس الشيء).
+Class selection is case-insensitive (`warrior` and `Warrior` both work).
 
 ---
 
-## المنيو الرئيسي
+## Main Menu
 
-| الاختيار | الوظيفة |
+| Option | Action |
 |---|---|
-| 1. Explore | استكشاف عشوائي: وحش أو الكنز |
-| 2. View Stats | عرض إحصائيات البطل |
-| 3. Shop | دخول الشوب |
-| 4. Exit | الخروج من اللعبة |
+| 1. Explore | Random exploration: a monster or the Artifact |
+| 2. View Stats | Show hero stats |
+| 3. Shop | Open the shop |
+| 4. Exit | Quit the game |
 
-الإحصائيات المعروضة: الاسم، المستوى، الصحة الحالية/القصوى، الهجوم، الخبرة، الدهب.
+Stats shown: name, level, current/max HP, attack, EXP, and gold.
 
 ---
 
-## الاستكشاف (Explore)
+## Exploring
 
-كل مرة بيتم اختيار حدث عشوائي من 4 احتمالات:
+Each exploration picks a random event out of 4:
 
-- **3 احتمالات من 4 (75%)**: ظهور وحش → معركة.
-- **احتمال واحد من 4 (25%)**: لقيت **الكنز الأسطوري** → رسالة فوز + **100 دهب** واللعبة بتخلص.
+- **3 out of 4 (75%)**: a monster appears and a battle starts.
+- **1 out of 4 (25%)**: you find the **Legendary Artifact**, win the game, and receive **100 gold**.
 
-### الوحوش
+### Monsters
 
-بيتم اختيار وحش عشوائي من التلاتة:
+A random monster is chosen from the three below:
 
-| الوحش | الصحة | الهجوم |
+| Monster | HP | Attack |
 |---|---|---|
 | Goblin | 50 | 10 |
 | Troll | 70 | 15 |
@@ -79,88 +79,91 @@ java game.java
 
 ---
 
-## نظام المعركة
+## Battle System
 
-- المعركة بالأدوار: **البطل بيهاجم الأول** وبعدين الوحش، لحد ما حد فيهم صحته تخلص.
-- الضرر = `الهجوم × رقم عشوائي بين 0.8 و 1.2` (يعني فيه تفاوت في كل ضربة).
-- **ضربة حرجة (Critical Hit)**: فرصتها 20%، بتضاعف الضرر وبتضيف **20 دهب** مع رسالة `CRITICAL HIT`.
-- بعد كل جولة بيتعرض HP البطل وHP الوحش.
-- **لو كسبت**: +50 خبرة و +50 دهب.
-- **لو خسرت**: `GAME OVER` واللعبة بتقفل.
-
----
-
-## نظام المستويات (Level Up)
-
-- الخبرة المطلوبة للمستوى الجاي = `المستوى الحالي × 100`.
-- عند الوصول للخبرة المطلوبة:
-  - المستوى +1، والخبرة الزايدة بتفضل معاك.
-  - الهجوم +20.
-  - الصحة بترجع للحد الأقصى، وبعدها الحد الأقصى نفسه بيزيد +20.
-- لو الخبرة تكفي لأكتر من مستوى، بيحصل أكتر من Level Up ورا بعض.
+- Battles are turn-based: the **hero attacks first**, then the monster, until one side reaches 0 HP.
+- Damage = `attack x random factor between 0.8 and 1.2`, so every hit varies.
+- **Critical hit**: 20% chance, doubles the damage and awards **20 gold** with a `CRITICAL HIT` message.
+- HP of both sides is displayed after every round.
+- **Win**: +50 EXP and +50 gold.
+- **Lose**: `GAME OVER` and the game ends.
 
 ---
 
-## الشوب (Shop)
+## Leveling System
 
-| # | العرض | السعر |
+- EXP needed for the next level = `current level x 100`.
+- When you reach the required EXP:
+  - Level increases by 1 (leftover EXP carries over).
+  - Attack increases by 20.
+  - HP is restored to the current max, then max HP increases by 20.
+- If you have enough EXP for several levels, multiple level-ups happen in a row.
+
+---
+
+## Shop
+
+| # | Item | Price |
 |---|---|---|
-| 1 | 50 HP | 80 دهب |
-| 2 | 100 HP | 120 دهب |
-| 3 | 120 HP | 150 دهب |
-| 4 | 50 EXP | 200 دهب |
+| 1 | 50 HP | 80 gold |
+| 2 | 100 HP | 120 gold |
+| 3 | 120 HP | 150 gold |
+| 4 | 50 EXP | 200 gold |
 
-- لو الدهب مش كفاية: رسالة `Your Gold Is Not Enough`.
-- بعد الشراء بيرجعك للمنيو الرئيسي.
-- لو اخترت رقم غلط: `Invalid option!` وبيعيد عرض الشوب.
+- Not enough gold: `Your Gold Is Not Enough`.
+- After a purchase, you return to the main menu.
+- Invalid option: `Invalid option!` and the shop is shown again.
 
 ---
 
-## مصادر الدهب
+## Gold Sources
 
-| المصدر | الدهب |
+| Source | Gold |
 |---|---|
-| الفوز في معركة | +50 |
-| ضربة حرجة | +20 |
-| إيجاد الكنز الأسطوري | +100 |
+| Winning a battle | +50 |
+| Critical hit | +20 |
+| Finding the Legendary Artifact | +100 |
 
 ---
 
-## شروط الفوز والخسارة
+## Win / Lose Conditions
 
-- **الفوز**: إنك تلاقي الكنز الأسطوري في الاستكشاف.
-- **الخسارة**: صحة البطل توصل 0 أو أقل في معركة.
-- **الخروج**: اختيار `4. Exit` من المنيو.
+- **Win**: find the Legendary Artifact while exploring.
+- **Lose**: hero HP reaches 0 or below in a battle.
+- **Quit**: choose `4. Exit` from the main menu.
 
 ---
 
-## الحالات اللي اللعبة بتتعامل معاها (Test Cases)
+## Handled Cases (Test Cases)
 
-| الحالة | السلوك |
+| Case | Behavior |
 |---|---|
-| كلاس غلط (مثلا `ninja`) | `Invalid class! Please try again.` ويطلب تاني |
-| كتابة الكلاس بحروف كبيرة/صغيرة | بيتقبل عادي |
-| اختيار رقم غلط في المنيو (مثلا `9`) | `Invalid option!` |
-| إدخال نص أو فراغ أو رقم عشري بدل رقم صحيح | `Invalid option!` من غير ما اللعبة تقفل |
-| اختيار رقم غلط أو إدخال نص في الشوب | `Invalid option!` |
-| شراء من الشوب بدهب مش كفاية | `Your Gold Is Not Enough` |
-| شراء كل عناصر الشوب (1 لـ 4) بدهب كفاية | الخصم والزيادة بيتم صح |
-| معركة وفوز | +50 خبرة و +50 دهب |
-| ضربة حرجة | ضرر مضاعف و +20 دهب |
-| وصول الخبرة للحد المطلوب | Level Up |
-| الخبرة تكفي لأكتر من مستوى | Level Up متكرر |
-| موت البطل | `GAME OVER` واللعبة بتقفل |
-| إيجاد الكنز | رسالة فوز و +100 دهب واللعبة بتقفل |
-| اختيار Exit | `Thanks for playing!` واللعبة بتقفل |
+| Invalid class (e.g. `ninja`) | `Invalid class! Please try again.` and asks again |
+| Class typed in different letter case | Accepted |
+| Invalid menu number (e.g. `9`) | `Invalid option!` |
+| Text, empty line, or decimal instead of an integer | `Invalid option!` without crashing |
+| Invalid number or text in the shop | `Invalid option!` |
+| Buying with insufficient gold | `Your Gold Is Not Enough` |
+| Buying every shop item (1 to 4) with enough gold | Gold deducted and HP/EXP added correctly |
+| Winning a battle | +50 EXP and +50 gold |
+| Critical hit | Double damage and +20 gold |
+| EXP reaches the required amount | Level up |
+| EXP enough for multiple levels | Repeated level-ups |
+| Hero dies | `GAME OVER` and the game ends |
+| Finding the Artifact | Victory message, +100 gold, game ends |
+| Choosing Exit | `Thanks for playing!` and the game ends |
 
 ---
 
-## ملخص المميزات
+## Feature Summary
 
-- 4 كلاسات للبطل بإحصائيات مختلفة.
-- 3 أنواع وحوش بصحة وهجوم مختلفين.
-- معارك بالأدوار مع ضرر عشوائي وضربات حرجة.
-- نظام خبرة ومستويات بيزود الهجوم والصحة.
-- شوب لشراء صحة وخبرة بالدهب.
-- التحقق من المدخلات الغلط من غير ما اللعبة تقع.
-- كل الكود في ملف واحد.
+- 4 hero classes with different stats.
+- 3 monster types with different HP and attack.
+- Turn-based battles with random damage and critical hits.
+- EXP and level system that boosts attack and HP.
+- Shop to buy HP and EXP with gold.
+- Input validation so bad input doesn't crash the game.
+- Everything in a single Java file.
+
+## Author
+Berskam Nasser, designed and built this project on my own as a [university project / personal project]
